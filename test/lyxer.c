@@ -1,0 +1,153 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+#define TOKEN_KEYWORD 1
+
+#define TOKEN_INDENTIFIER 2
+
+#define TOKEN_NUMBER 3
+
+#define TOKEN_OPERATOR 4
+
+#define TOKEN_SYMBOL 5
+
+int IsNomber(char word[]){
+    int size = strlen(word);
+    if(size == 0){
+        return 0;
+    }
+    for (int i = 0 ;i < size ; i++){
+        if(isdigit(word[i]) == 0){
+           return 0;
+        }
+    }
+    return 1;  
+}  
+   
+int IsKeyword(char word[]){
+    char key[20][10] = {"int","char","float","double",
+    "drag","void","return","for","while","else","if"};
+  
+    for (int i = 0;i < 11 ;i++){
+        if(strcmp(word,key[i]) == 0 ){
+            return 1;
+        }
+    }
+}
+int IsOperator(char c[]){
+
+      for (int i = 0; i < strlen(c); i++)
+      {
+          if (c [i]== '+'|| c [i]== '-' ||c [i]== '*'||c [i]== '='||
+             c [i]== '<'||c [i]== '/'||c [i]== '>'|| c [i]== '!'){
+            return 1  ;
+        }
+        else{
+            return 0;
+        }
+      }
+      
+    }
+int isSymbol(char c[]){
+
+      for (int i = 0; i < strlen(c); i++)
+      {
+          if (c [i]== ';'|| c [i]== '(' ||c [i]== ')'||c [i]== '{'||c [i]== '}'||
+            c[i]== ']'||c [i]== '['|| c [i]== ',')
+        {
+            return 1;  
+        }
+        else{
+            return  0;
+        } 
+      }
+            
+}
+int IsIdentifier(char word[]){
+    int size = strlen(word);
+    if(size == 0){
+        return 0;
+    }
+    if(word[0] == '_'){
+            return 1;
+    }
+    else{
+
+        if( IsOperator (word) || isSymbol(word) != 1){
+
+            for (int i = 1 ;i < size ; i++){
+        
+                if(isalpha(word[i]) == 0 && isdigit(word[i]) == 0 && word[i] != '_' ){
+                return 0;
+                }
+    }
+    return 1; 
+        }
+    }
+}
+typedef struct 
+{
+    char value[100];
+    int type;
+}Token;
+Token ISToken(char token[]){
+    Token Vlu;
+    if(IsKeyword(token)== 1){
+        strcpy(Vlu.value,token);
+        Vlu.type = TOKEN_KEYWORD;
+        return Vlu;
+    }if(IsNomber(token)== 1){
+        strcpy(Vlu.value,token);
+        Vlu.type = TOKEN_NUMBER;
+        return Vlu;
+    }if(IsIdentifier(token)== 1){
+        strcpy(Vlu.value,token);
+        Vlu.type = TOKEN_INDENTIFIER;
+        return Vlu;
+    }
+    if(isSymbol(token)== 1){
+        strcpy(Vlu.value,token); 
+        Vlu.type = TOKEN_SYMBOL;
+        return Vlu;
+     
+    }
+    if(IsOperator(token) == 1){
+        strcpy(Vlu.value,token);
+        Vlu.type = TOKEN_OPERATOR;
+        return Vlu;
+    }
+  
+}
+
+int main(){
+    char code[] = "char med = 19 ;";
+    int Xize = strlen(code);
+    char All[100][100] = {0};
+    int e = 0;
+    int f = 0;
+    for (int i = 0; i < Xize; i++)
+    {
+        if (isspace((unsigned char)code[i]) != 0) {
+            All[e][f] = '\0';
+            e++;
+            f = 0;
+        }
+        else {
+            All[e][f] = code[i];
+            f++;
+        }
+    }
+    All[e][f] = '\0';
+      
+    for (int x = 0; x <= e; x++)
+    {
+        Token num = ISToken(All[x]);
+        printf("%s :",num.value);
+        printf("%d\n",num.type);
+    }
+    return 0;
+    
+    
+}
