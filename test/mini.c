@@ -2,18 +2,18 @@
 #include <string.h>
 #include <ctype.h>
 
+int isSymbol(char c){
+    return c == ';'|| c == '(' ||c == ')'||c == '{'||
 
+    c == '}'||c == ']'||c == '['|| c == ',' ;
+}
 
 int isOp(char c){
     return c == '+'|| c == '-' ||c == '*'||c == '='||
 
     c == '<'||c == '/'||c == '>'|| c == '!' ;
 }
-int isSymbol(char c){
-    return c == ';'|| c == '(' ||c == ')'||c == '{'||
 
-    c == '}'||c == ']'||c == '['|| c == ',' ;
-}
 int main(){
 
     

@@ -28,7 +28,6 @@ int IsNomber(char word[]){
 int IsKeyword(char word[]){
     char key[20][10] = {"int","char","float","double",
     "drag","void","return","for","while","else","if"};
-  
     for (int i = 0;i <= strlen(word) ;i++){
         if(strcmp(word,key[i]) == 0 ){
             return 1;
@@ -37,7 +36,6 @@ int IsKeyword(char word[]){
     return 0;
 }
 int IsOperator(char c[]){
-
       for (int i = 0; i < strlen(c); i++)
       {
           if (c [i]== '+'|| c [i]== '-' ||c [i]== '*'||c [i]== '='||
@@ -50,7 +48,6 @@ int IsOperator(char c[]){
       } 
     }
 int isSymbol(char c[]){
-
       for (int i = 0; i < strlen(c); i++)
       {
           if (c [i]== ';'|| c [i]== '(' ||c [i]== ')'||c [i]== '{'||c [i]== '}'||
@@ -65,7 +62,8 @@ int isSymbol(char c[]){
 }
 int IsIdentifier(char word[]){
     int size = strlen(word);
-    if(isdigit(word[0]) == 0){
+    if(isdigit(word[0]) != 0){
+    //    printf("Error: Identifier cannot start with a digit\n");
            return 0;
         }
     if(word[0] == '_' ){      
@@ -82,6 +80,18 @@ int IsIdentifier(char word[]){
                 }
             }
     }
+}
+int isSy(char c){
+    if (c == ';'|| c == '(' ||c == ')'||c == '{'||c == '}'||c == ']'||c == '['|| c == ','){
+        return 1 ;
+    }return 0;
+}
+int isOp(char c){
+    if(c == '+'|| c == '-' ||c == '*'||c == '='||c == '<'||c == '/'||c == '>'|| c == '!'){
+    return 1 ;
+
+    }
+    return 0;
 }
 typedef struct 
 {
@@ -124,32 +134,57 @@ Token ISToken(char token[]){
     }
 }
 int main(){
-    char code[] = "int m1ed = 19 ;";
+    char code[] = "int med=19;";
     int Xize = strlen(code);
     char All[100][100] = {0};
     int e = 0;
     int f = 0;
     for (int i = 0; i < Xize; i++)
     {
-        if (isspace((unsigned char)code[i]) != 0) {
-            All[e][f] = '\0';
+        
+        if(isdigit(code[i])!= 0){
             e++;
-            f = 0;
+            All[e][0] = code[i];
         }
-        else {
-            All[e][f] = code[i];
-            f++;
-        }
+        
+        if(isOp((unsigned char)code[i]) == 1){
+            e++ ;
+            All[e][0] = code[i];
+            f ++;
+        }else{
+            if (isSy((unsigned char)code[i]) == 1  ) {
+                e++ ;
+                All[e][0] = code[i];
+            }
+            if (isspace((unsigned char)code[i]) != 0  ) {
+                All[e][f] = '\0';
+                e++;
+                f = 0;
+            }
+            else {
+              //  printf("%c\n", code[i]);
+                All[e][f] = code[i];
+                f++;
+                All[e][f] = '\0';
+             }
+            }
+        
     }
     All[e][f] = '\0';
-   
+   for (int x = 0; x <= e; x++)
+    {
+       printf("%s\n", All[x]);
+    }
     for (int x = 0; x <= e; x++)
     {
-        Token num = ISToken(All[x]);
-        printf("%s :",num.value);
-        printf("%d\n",num.type);
+       // Token num = ISToken(All[x]);
+       // printf("%s :",num.value);
+      //  printf("%d\n",num.type);
     }
     return 0;
     
     
 }
+
+
+
