@@ -9,7 +9,7 @@ drag int main(){
 
   char med [30] = " hello world \0\" ;
 
-  int >> ptr = &^med ; // adress on memory
+  pointer< intege r> ptr = med ; // adress on memory
   
   SeeOut(" <st> \n" , med ); // hello world
 

@@ -19,14 +19,14 @@ int IsNomber(char word[]){
         return 0;
     }
     for (int i = 0 ;i < size ; i++){
-        if(isdigit(word[i]) == 0){
+        if(isdigit(word[i]) == 0 ){
            return 0;
         }
     }
     return 1;  
 }   
 int IsKeyword(char word[]){
-    char key[20][10] = {"int","char","float","double",
+    char key[20][10] = {"int","str","float","double",
     "drag","void","return","for","while","else","if"};
     for (int i = 0;i <= strlen(word) ;i++){
         if(strcmp(word,key[i]) == 0 ){
@@ -51,7 +51,7 @@ int isSymbol(char c[]){
       for (int i = 0; i < strlen(c); i++)
       {
           if (c [i]== ';'|| c [i]== '(' ||c [i]== ')'||c [i]== '{'||c [i]== '}'||
-            c[i]== ']'||c [i]== '['|| c [i]== ',')
+            c[i]== ']'||c [i]== '['|| c [i]== ',' || c [i]== '\'')
         {
             return 1;  
         }
@@ -81,7 +81,7 @@ int IsIdentifier(char word[]){
     }
 }
 int isSy(char c){
-    if (c == ';'|| c == '(' ||c == ')'||c == '{'||c == '}'||c == ']'||c == '['|| c == ','){
+    if (c == ';'|| c == '(' ||c == ')'||c == '{'||c == '}'||c == ']'||c == '['|| c == ','|| c == '\''){
         return 1 ;
     }return 0;
 }
@@ -131,7 +131,7 @@ Token ISToken(char token[]){
     }
 }
 int main() {
-    char code[] = "int med = 99:";
+    char code[] = "str med = 'gggg';";
     Token Tokens[100];
     int count = 0;
     int Xize = strlen(code);
@@ -182,8 +182,8 @@ int main() {
     }
     for (int x = 0; x <= e; x++) {
         Token num = ISToken(All[x]);
-        //4printf("%s : ",num.value);
-       //4 printf("%d \n",num.type);
+        printf("%s : ",num.value);
+        printf("%d \n",num.type);
         strcpy(Tokens[count].value,num.value);
         Tokens[count].type = num.type;
         count++;
@@ -237,6 +237,51 @@ int main() {
                  printf("Error: Expected symbol after number\n");
                 }
         }
+        else if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"str") == 0){
+
+            if(Tokens[o+1].type == TOKEN_INDENTIFIER){
+
+                if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0 ){
+                    
+                    if(Tokens[o+3].type == TOKEN_SYMBOL && strcmp(Tokens[o+3].value,"'") == 0 ){
+
+                        if(Tokens[o+4].type == TOKEN_INDENTIFIER){
+
+                            if(Tokens[o+5].type == TOKEN_SYMBOL && strcmp(Tokens[o+5].value,"'") == 0 ){
+
+                                if(strcmp(Tokens[o+6].value,";") == 0){
+                                    valid = 1;
+                                }
+                                else{
+                                    error = o +5 ;
+                                    printf("Error: Expected ';' after string\n");
+                                }
+                            }
+                            else{
+                                error = o +4 ;
+                                printf("Error: Expected ''' after string \n");
+                            }
+                        }
+                        else{
+                            error = o +3 ;
+                            printf("Error: Expected operator after identifier\n");
+                        }
+                    }
+                    else{
+                        error = o +2 ;
+                        printf("Error: Expected ''' after stringggggggggggg\n");
+                    }
+                }
+                else{
+                    error = o +1 ;
+                    printf("Error: Expected string after '='\n");
+                }
+            }
+             else{
+                error = o  ;
+                printf("Error: Expected identifier after keyword\n");
+            }
+        }
     }
     if(valid == 1){
         printf("validations Good \n");
@@ -249,43 +294,6 @@ int main() {
     }else{
         printf("No errors found :%d\n",error);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     
     return 0;
 }
