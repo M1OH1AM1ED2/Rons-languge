@@ -127,64 +127,76 @@ Token ISToken(char token[]){
         strcpy(Vlu.value,token);
         Vlu.type = TOKEN_INDENTIFIER;
         return Vlu;
+
     }if(IsIdentifier(token) != 1){
         strcpy(Vlu.value,"Bad Value");
         Vlu.type = 404;
         return Vlu;
     }
 }
-int main(){
-    char code[] = "int med=19;";
+int main() {
+    char code[] = "int med=(18+3);";
+    Token Tokens[100];
+    int count = 0;
     int Xize = strlen(code);
     char All[100][100] = {0};
     int e = 0;
     int f = 0;
-    for (int i = 0; i < Xize; i++)
-    {
-        
-        if(isdigit(code[i])!= 0){
-            e++;
-            All[e][0] = code[i];
-        }
-        
-        if(isOp((unsigned char)code[i]) == 1){
-            e++ ;
-            All[e][0] = code[i];
-            f ++;
-        }else{
-            if (isSy((unsigned char)code[i]) == 1  ) {
-                e++ ;
-                All[e][0] = code[i];
-            }
-            if (isspace((unsigned char)code[i]) != 0  ) {
+    for (int i = 0; i < Xize; i++) {
+        if (isspace((unsigned char)code[i])) {
+
+            if (f > 0) {
                 All[e][f] = '\0';
                 e++;
                 f = 0;
             }
-            else {
-              //  printf("%c\n", code[i]);
-                All[e][f] = code[i];
-                f++;
+        }
+        else if (isOp((unsigned char)code[i])) {
+
+            if (f > 0) {
                 All[e][f] = '\0';
-             }
+                e++;
+                f = 0;
             }
-        
+            All[e][0] = code[i];
+            All[e][1] = '\0';
+            e++;
+        }
+        else if (isSy((unsigned char)code[i])) {
+
+            if (f > 0) {
+                All[e][f] = '\0';
+                e++;
+                f = 0;
+            }
+            All[e][0] = code[i];
+            All[e][1] = '\0';
+            e++;
+        }
+        else {
+
+            All[e][f] = code[i];
+            f++;
+        }
     }
-    All[e][f] = '\0';
-   for (int x = 0; x <= e; x++)
+    if (f > 0) {
+        All[e][f] = '\0';
+    } else {
+        e--;
+    }
+    for (int x = 0; x <= e; x++) {
+        Token num = ISToken(All[x]);
+        //4printf("%s : ",num.value);
+       //4 printf("%d \n",num.type);
+        strcpy(Tokens[count].value,num.value);
+        Tokens[count].type = num.type;
+        count++;
+    }
+    for (int o = 0; o < count; o++)
     {
-       printf("%s\n", All[x]);
+        printf("%s : %d\n",Tokens[o].value,Tokens[o].type);
     }
-    for (int x = 0; x <= e; x++)
-    {
-       // Token num = ISToken(All[x]);
-       // printf("%s :",num.value);
-      //  printf("%d\n",num.type);
-    }
+    
+
     return 0;
-    
-    
 }
-
-
-
