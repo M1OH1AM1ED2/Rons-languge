@@ -28,7 +28,7 @@ Rons is being developed using the C programming language, providing direct acces
 ## Technology
 
 - **Language:** C
-- **Paradigm:** Language Development / Low-Level Programming
+- **Paradigm:** Language Development / High-Level Programming
 - **Development Status:** Under Development
 
 ## Project Vision
