@@ -63,9 +63,8 @@ int isSymbol(char c[]){
 int IsIdentifier(char word[]){
     int size = strlen(word);
     if(isdigit(word[0]) != 0){
-    //    printf("Error: Identifier cannot start with a digit\n");
            return 0;
-        }
+    }
     if(word[0] == '_' ){      
                 return 1;
     }else{
@@ -89,7 +88,6 @@ int isSy(char c){
 int isOp(char c){
     if(c == '+'|| c == '-' ||c == '*'||c == '='||c == '<'||c == '/'||c == '>'|| c == '!'){
     return 1 ;
-
     }
     return 0;
 }
@@ -101,7 +99,6 @@ typedef struct
 Token ISToken(char token[]){
     Token Vlu;
     Token V;
-
     if(IsNomber(token) == 1){
         strcpy(Vlu.value,token);
         Vlu.type = TOKEN_NUMBER;
@@ -111,7 +108,6 @@ Token ISToken(char token[]){
         strcpy(Vlu.value,token); 
         Vlu.type = TOKEN_SYMBOL;
         return Vlu;
-     
     }
     if(IsKeyword(token) == 1){
         strcpy(V.value,token);
@@ -135,7 +131,7 @@ Token ISToken(char token[]){
     }
 }
 int main() {
-    char code[] = "int med=(18+3);";
+    char code[] = "int med = 99:";
     Token Tokens[100];
     int count = 0;
     int Xize = strlen(code);
@@ -192,11 +188,66 @@ int main() {
         Tokens[count].type = num.type;
         count++;
     }
+    int valid = 0;
+    int error = -1;
     for (int o = 0; o < count; o++)
     {
-        printf("%s : %d\n",Tokens[o].value,Tokens[o].type);
-    }
-    
+        if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"int") == 0){
 
+            if(o + 4 < count){
+
+                if(Tokens[o+1].type == TOKEN_INDENTIFIER){
+
+                    if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0 ){
+
+                        if(Tokens[o+3].type == TOKEN_NUMBER ){
+
+                            if(Tokens[o+4].type == TOKEN_SYMBOL ){
+                                
+                                if(strcmp(Tokens[o+4].value,";") == 0){
+                                    valid = 1;
+                                }
+                                else{
+                                    error = o +4 ;
+                                    printf("Error: Expected ';' after number\n");
+                                }
+                            }
+                            else{
+                                 error = o +4 ;
+                                 printf("Error: Expected symbol after number\n");
+                            }
+                        }
+                        else{
+                            error = o +3 ;
+                            printf("Error: Expected number after '='\n");
+                        }
+                    }
+                    else{
+                        error = o +2 ;
+                        printf("Error: Expected operator after identifier\n");
+                    }
+                }
+                else{
+                        error = o + 1 ;
+                        printf("Error: Expected identifier after keyword\n");
+                    }
+            }
+            else{
+                 error = o +4 ;
+                 printf("Error: Expected symbol after number\n");
+                }
+        }
+    }
+    if(valid == 1){
+        printf("validations Good \n");
+    }else{
+        printf("validations bad \n");
+
+    }
+    if(error != -1){
+        printf("Error at token : %d\n",error);
+    }else{
+        printf("No errors found :%d\n",error);
+    }
     return 0;
 }
