@@ -13,6 +13,8 @@
 
 #define TOKEN_SYMBOL 5
 
+#define TOKEN_FLOAT 6
+
 int IsNomber(char word[]){
     int size = strlen(word);
     if(size == 0){
@@ -51,7 +53,7 @@ int isSymbol(char c[]){
       for (int i = 0; i < strlen(c); i++)
       {
           if (c [i]== ';'|| c [i]== '(' ||c [i]== ')'||c [i]== '{'||c [i]== '}'||
-            c[i]== ']'||c [i]== '['|| c [i]== ',' || c [i]== '\'')
+            c[i]== ']'||c [i]== '['|| c [i]== ',' || c [i]== '\'' || c[i] == '.')
         {
             return 1;  
         }
@@ -63,25 +65,34 @@ int isSymbol(char c[]){
 int IsIdentifier(char word[]){
     int size = strlen(word);
     if(isdigit(word[0]) != 0){
-           return 0;
+        return 0;
     }
     if(word[0] == '_' ){      
-                return 1;
+        return 1;
     }else{
-            {
-                for (int i = 0; i <= strlen(word); i++)
-                {
-                    if(isalpha(word[i]) != 0 && isdigit(word[i]) != 0   ){
-
-                        return 0;
-                    }
-                    return 1;
-                }
-            }
+        for (int i = 0; i <= strlen(word); i++)
+        {
+            if(isalpha(word[i]) != 0 && isdigit(word[i]) != 0   )
+                return 0;
+        }
+        return 1;
+        }
     }
+int IsFloat(char word[]){
+    int size = strlen(word);
+    if(size == 0){
+        return 0;
+    }
+    for (int i = 0 ;i < size ; i++){
+        if(isdigit(word[i]) != 0 || word[i] == '.' && isalpha(word[i]) != 0){
+           return 1;
+        }
+    }
+    return 0;  
 }
+
 int isSy(char c){
-    if (c == ';'|| c == '(' ||c == ')'||c == '{'||c == '}'||c == ']'||c == '['|| c == ','|| c == '\''){
+    if (c == ';'|| c == '(' ||c == ')'||c == '{'||c == '}'||c == ']'||c == '['|| c == ','|| c == '\'' ){
         return 1 ;
     }return 0;
 }
@@ -99,39 +110,45 @@ typedef struct
 Token ISToken(char token[]){
     Token Vlu;
     Token V;
+    
     if(IsNomber(token) == 1){
         strcpy(Vlu.value,token);
         Vlu.type = TOKEN_NUMBER;
         return Vlu;
     }
-    if(isSymbol(token) == 1){
+    else if(IsFloat(token) == 1){
+        strcpy(Vlu.value,token);
+        Vlu.type = TOKEN_FLOAT;
+        return Vlu;
+    }
+    else if(isSymbol(token) == 1){
         strcpy(Vlu.value,token); 
         Vlu.type = TOKEN_SYMBOL;
         return Vlu;
     }
-    if(IsKeyword(token) == 1){
+    else if(IsKeyword(token) == 1){
         strcpy(V.value,token);
         V.type = TOKEN_KEYWORD;
         return V;
     }
-    if(IsOperator(token) == 1){
+    else if(IsOperator(token) == 1){
         strcpy(Vlu.value,token);
         Vlu.type = TOKEN_OPERATOR;
         return Vlu;
     }
-    if(IsIdentifier(token) == 1){
+    else if(IsIdentifier(token) == 1){
         strcpy(Vlu.value,token);
         Vlu.type = TOKEN_INDENTIFIER;
         return Vlu;
-
-    }if(IsIdentifier(token) != 1){
+    }
+    else if(IsIdentifier(token) != 1){
         strcpy(Vlu.value,"Bad Value");
         Vlu.type = 404;
         return Vlu;
     }
 }
 int main() {
-    char code[] = "str med = 'gggg';";
+    char code[] = "float med = 11.3;";
     Token Tokens[100];
     int count = 0;
     int Xize = strlen(code);
@@ -269,7 +286,7 @@ int main() {
                     }
                     else{
                         error = o +2 ;
-                        printf("Error: Expected ''' after stringggggggggggg\n");
+                        printf("Error: Expected ''' after string\n");
                     }
                 }
                 else{
@@ -278,6 +295,38 @@ int main() {
                 }
             }
              else{
+                error = o  ;
+                printf("Error: Expected identifier after keyword\n");
+            }
+        }
+        else if (Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"float") == 0){
+
+            if(Tokens[o+1].type == TOKEN_INDENTIFIER){
+
+                if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0 ){
+
+                    if(Tokens[o+3].type == TOKEN_FLOAT ){
+
+                        if(strcmp(Tokens[o+4].value,";") == 0){
+                            valid = 1;
+                        }
+                        else{
+                            error = o + 4 ;
+                            printf("Error: Expected ';' after Float\n");
+                        }
+                    }
+                    else{
+                        error = o + 2 ;
+                        printf("Error: Expected Float after '='\n");
+                    }
+                }
+                else{
+                    error = o + 1 ;
+                    printf("Error: Expected operator after identifier\n");
+                }
+
+            }
+            else{
                 error = o  ;
                 printf("Error: Expected identifier after keyword\n");
             }
