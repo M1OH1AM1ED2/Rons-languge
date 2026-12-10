@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
+#include <stdlib.h>
 
 #define TOKEN_KEYWORD 1
 
@@ -148,7 +149,7 @@ Token ISToken(char token[]){
     }
 }
 int main() {
-    char code[] = "float med = 11.3;";
+    char code[] = "float mrr = 1.2;mrr = 5.4;mrr = 11.2;";
     Token Tokens[100];
     int count = 0;
     int Xize = strlen(code);
@@ -199,14 +200,31 @@ int main() {
     }
     for (int x = 0; x <= e; x++) {
         Token num = ISToken(All[x]);
-        printf("%s : ",num.value);
-        printf("%d \n",num.type);
+        //printf("%s : ",num.value);
+        //printf("%d \n",num.type);
         strcpy(Tokens[count].value,num.value);
         Tokens[count].type = num.type;
         count++;
     }
     int valid = 0;
     int error = -1;
+    union Value
+    {
+        int interger;
+        float decemal;
+        char string[100];
+    };
+    typedef struct 
+    {
+        char name[100];
+        int type;
+        union Value value;
+        
+    }Table;
+    Table TABLO;
+Table VairTable[300];
+int VIrableCount = 0;
+
     for (int o = 0; o < count; o++)
     {
         if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"int") == 0){
@@ -222,7 +240,26 @@ int main() {
                             if(Tokens[o+4].type == TOKEN_SYMBOL ){
                                 
                                 if(strcmp(Tokens[o+4].value,";") == 0){
-                                    valid = 1;
+
+                                    for (int d = 0; d <= VIrableCount; d++)
+                                    {
+                                        if (strcmp(VairTable[VIrableCount].name, Tokens[o+1].value) == 0)
+                                        {
+                                            printf("Error: Variable already declared [%s]\n",
+                                                Tokens[o+1].value);
+
+                                            valid = 0;
+                                            break;
+                                        }
+                                    }
+                                        strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
+
+                                        VairTable[VIrableCount].value.interger = (int)strtod(Tokens[o+3].value, NULL);
+
+                                        VairTable[VIrableCount].type = TOKEN_NUMBER;
+
+                                        VIrableCount++;
+                                        valid = 1;
                                 }
                                 else{
                                     error = o +4 ;
@@ -267,7 +304,22 @@ int main() {
                             if(Tokens[o+5].type == TOKEN_SYMBOL && strcmp(Tokens[o+5].value,"'") == 0 ){
 
                                 if(strcmp(Tokens[o+6].value,";") == 0){
-                                    valid = 1;
+
+                                    if(strcmp(VairTable[VIrableCount].name ,Tokens[o+1].value) == 0){
+
+                                        printf("Error : Vaiarble already declared [%s]\n",Tokens[o+1].value);
+                                        error +4;
+                                        valid = 0;
+                                    }else{
+                                        strcpy(VairTable[VIrableCount].name,Tokens[o+1].value);
+
+                                        strcpy(VairTable[VIrableCount].value.string ,Tokens[o+4].value);
+
+                                        VairTable[VIrableCount].type = TOKEN_INDENTIFIER;
+
+                                        VIrableCount++;
+                                        valid = 1;
+                                    }
                                 }
                                 else{
                                     error = o +5 ;
@@ -308,7 +360,22 @@ int main() {
                     if(Tokens[o+3].type == TOKEN_FLOAT ){
 
                         if(strcmp(Tokens[o+4].value,";") == 0){
-                            valid = 1;
+
+                            if(strcmp(VairTable[VIrableCount].name ,Tokens[o+1].value) == 0){
+
+                                printf("Error : Vaiarble already declared [%s]\n",Tokens[o+1].value);
+                                error +4;
+                            }else{
+                                
+                                strcpy(VairTable[VIrableCount].name,Tokens[o+1].value);
+
+                                VairTable[VIrableCount].value.decemal = (float)strtod(Tokens[o+3].value,NULL) ;
+
+                                VairTable[VIrableCount].type = TOKEN_FLOAT;
+
+                                VIrableCount++;
+                                valid = 1;
+                            }
                         }
                         else{
                             error = o + 4 ;
@@ -324,19 +391,83 @@ int main() {
                     error = o + 1 ;
                     printf("Error: Expected operator after identifier\n");
                 }
-
             }
             else{
                 error = o  ;
                 printf("Error: Expected identifier after keyword\n");
             }
         }
+        else if (Tokens[o].type == TOKEN_INDENTIFIER){
+
+            if(Tokens[o+1].type == TOKEN_OPERATOR && strcmp(Tokens[o+1].value,"=") == 0){
+                //
+                //
+                //  problem with text change value and Tokens[o+2].type = 5 tow tims 
+                //
+                //
+                //
+                //
+                if(Tokens[o+2].type == TOKEN_INDENTIFIER || Tokens[o+2].type == TOKEN_NUMBER || Tokens[o+2].type == TOKEN_FLOAT ||Tokens[o+2].type == TOKEN_SYMBOL){
+
+                    if(strcmp(Tokens[o+3].value,";") == 0 || strcmp(Tokens[o+5].value,";") == 0){
+
+                        for (int i = 0; i < VIrableCount; i++)
+                        {       
+                            if(strcmp(VairTable[i].name,Tokens[o].value) == 0){
+
+                                if(Tokens[o+2].type == TOKEN_SYMBOL){
+                                    printf("Tokens[o+2].type : %s\n",Tokens[o+3].value);
+
+                                    strcpy(VairTable[i].value.string ,Tokens[o+3].value);
+                                }
+                                else if(Tokens[o].type == TOKEN_INDENTIFIER && Tokens[o+2].type == TOKEN_NUMBER ){
+
+                                    VairTable[i].value.interger = (int)strtod(Tokens[o+2].value, NULL);
+                                }
+                                else if (Tokens[o].type == TOKEN_INDENTIFIER && Tokens[o+2].type == TOKEN_FLOAT){
+
+                                    VairTable[i].value.decemal =(float)strtod(Tokens[o+2].value,NULL);
+                                }
+                                else{
+
+                                    printf("Declaratoins Bad ..\n");
+                                }
+                                
+                            }
+                        }
+                        
+                    }
+                }
+            }
+            else{
+
+            }
+        }
+    }
+    for (int i = 0; i < VIrableCount; i++)
+    {
+        printf("Name : %s\n",VairTable[i].name);
+
+        printf("Type : %d\n",VairTable[i].type);
+
+        if(VairTable[i].type == TOKEN_FLOAT ){
+            
+            printf("Value : %0.3f\n",VairTable[i].value.decemal);
+        }
+        else if (VairTable[i].type == TOKEN_NUMBER){
+
+            printf("Value : %d\n",VairTable[i].value.interger);
+
+        }else{
+
+            printf("Value : %s\n",VairTable[i].value.string);
+        }
+        printf("-------------\n");
     }
     if(valid == 1){
         printf("validations Good \n");
     }else{
         printf("validations bad \n");
-
     }
     if(error != -1){
         printf("Error at token : %d\n",error);
