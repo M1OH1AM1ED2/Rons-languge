@@ -29,7 +29,7 @@ int IsNomber(char word[]){
     return 1;  
 }   
 int IsKeyword(char word[]){
-    char key[20][10] = {"int","str","float","double",
+    char key[20][10] = {"int","str","float","double","res",
     "drag","void","return","for","while","else","if"};
     for (int i = 0;i <= strlen(word) ;i++){
         if(strcmp(word,key[i]) == 0 ){
@@ -65,7 +65,7 @@ int isSymbol(char c[]){
 }
 int IsIdentifier(char word[]){
     int size = strlen(word);
-    if(isdigit(word[0]) != 0){
+    if(isdigit(word[0]) != 0 && IsKeyword(word) != 1 && isSymbol(word) != 1 && IsOperator(word) != 1){
         return 0;
     }
     if(word[0] == '_' ){      
@@ -91,7 +91,6 @@ int IsFloat(char word[]){
     }
     return 0;  
 }
-
 int isSy(char c){
     if (c == ';'|| c == '(' ||c == ')'||c == '{'||c == '}'||c == ']'||c == '['|| c == ','|| c == '\'' ){
         return 1 ;
@@ -149,7 +148,7 @@ Token ISToken(char token[]){
     }
 }
 int main() {
-    char code[] = "float mrr = 1.2;mrr = 5.4;mrr = 11.2;";
+    char code[] = " str num = 'ma' ;res num = 'ni' ;res num = 'ga' ;res num = 'black' ;";
     Token Tokens[100];
     int count = 0;
     int Xize = strlen(code);
@@ -227,7 +226,52 @@ int VIrableCount = 0;
 
     for (int o = 0; o < count; o++)
     {
-        if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"int") == 0){
+        if (strcmp(Tokens[o].value,"res") == 0){
+           // printf("Tokens[o].value : %s\n",Tokens[o].value);
+           // printf("Tokens[1].value : %s\n",Tokens[o+1].value);
+
+           // printf("Tokens[2].value : %s\n",Tokens[o+2].value);
+          //  printf("Tokens[3].value : %s\n",Tokens[o+3].type);
+           // printf("Tokens[4].value : %s\n",Tokens[o+4].value);
+
+            if(Tokens[o+1].type == TOKEN_INDENTIFIER ){
+                /*
+                problem with break statement in the for loop when the variable is not found in the VairTable,
+                    it should continue to the next iteration instead of breaking out of the loop entirely.
+                        This can be fixed by using a flag to indicate whether the variable
+                            was found and only breaking if it was found.
+                */
+                if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0){
+
+                    if(Tokens[o+3].type == TOKEN_NUMBER || Tokens[o+3].type == TOKEN_FLOAT || Tokens[o+3].type == TOKEN_SYMBOL && strcmp(Tokens[o+3].value,"'") == 0 ){
+
+                        for (int i = 0; i < VIrableCount; i++)
+                        {        
+                            if(strcmp(VairTable[i].name,Tokens[o+1].value) == 0){
+                                if(  Tokens[o+4].type == TOKEN_INDENTIFIER ){
+                                 //   printf("Tokens[o+2].type : %s\n",Tokens[o+4].value);
+
+                                    strcpy(VairTable[i].value.string ,Tokens[o+4].value);
+                                }
+
+                                else if(Tokens[o+1].type == TOKEN_INDENTIFIER && Tokens[o+3].type == TOKEN_NUMBER ){
+
+                                    VairTable[i].value.interger = (int)strtod(Tokens[o+3].value, NULL);
+                                }
+                                else if (Tokens[o+1].type == TOKEN_INDENTIFIER && Tokens[o+3].type == TOKEN_FLOAT){
+
+                                    VairTable[i].value.decemal =(float)strtod(Tokens[o+3].value,NULL);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            else{
+                
+            }
+        }
+        else if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"int") == 0){
 
             if(o + 4 < count){
 
@@ -235,10 +279,10 @@ int VIrableCount = 0;
 
                     if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0 ){
 
-                        if(Tokens[o+3].type == TOKEN_NUMBER ){
+                        if(Tokens[o+3].type == TOKEN_NUMBER  ||Tokens[o+3].type == TOKEN_INDENTIFIER  ){
 
                             if(Tokens[o+4].type == TOKEN_SYMBOL ){
-                                
+
                                 if(strcmp(Tokens[o+4].value,";") == 0){
 
                                     for (int d = 0; d <= VIrableCount; d++)
@@ -246,19 +290,49 @@ int VIrableCount = 0;
                                         if (strcmp(VairTable[VIrableCount].name, Tokens[o+1].value) == 0)
                                         {
                                             printf("Error: Variable already declared [%s]\n",
-                                                Tokens[o+1].value);
-
+                                            Tokens[o+1].value);
                                             valid = 0;
                                             break;
                                         }
                                     }
+                                    if(Tokens[o+3].type == TOKEN_INDENTIFIER && strcmp(VairTable[VIrableCount].name,Tokens[o+3].value) != 0 ){
+
+                                        for (int y = 0; y < VIrableCount; y++)
+                                        {
+                                            if( strcmp(VairTable[y].name,Tokens[o+3].value) == 0 ){
+
+                                                VairTable[VIrableCount].value.interger = VairTable[y].value.interger;
+
+                                                strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
+
+                                                VairTable[VIrableCount].type = TOKEN_NUMBER;
+
+                                                valid = 1 ;
+
+                                            }else{
+                                               for (int i = 0; i < VIrableCount; i++)
+                                               {
+                                                if(strcmp(VairTable[i].name,Tokens[i+3].value) == 0 ){
+
+                                                    printf("Error no Virable called [ %s ]\n",Tokens[o+3].value);
+
+                                                    valid = 0;
+
+                                                    error = 0+31;
+
+                                                }
+                                               }
+                                            }
+                                        }
+                                    }
+                                    else{
+                                    }
                                         strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
 
-                                        VairTable[VIrableCount].value.interger = (int)strtod(Tokens[o+3].value, NULL);
-
                                         VairTable[VIrableCount].type = TOKEN_NUMBER;
-
+                                        
                                         VIrableCount++;
+                                        
                                         valid = 1;
                                 }
                                 else{
@@ -365,6 +439,7 @@ int VIrableCount = 0;
 
                                 printf("Error : Vaiarble already declared [%s]\n",Tokens[o+1].value);
                                 error +4;
+
                             }else{
                                 
                                 strcpy(VairTable[VIrableCount].name,Tokens[o+1].value);
@@ -397,54 +472,12 @@ int VIrableCount = 0;
                 printf("Error: Expected identifier after keyword\n");
             }
         }
-        else if (Tokens[o].type == TOKEN_INDENTIFIER){
-
-            if(Tokens[o+1].type == TOKEN_OPERATOR && strcmp(Tokens[o+1].value,"=") == 0){
-                //
-                //
-                //  problem with text change value and Tokens[o+2].type = 5 tow tims 
-                //
-                //
-                //
-                //
-                if(Tokens[o+2].type == TOKEN_INDENTIFIER || Tokens[o+2].type == TOKEN_NUMBER || Tokens[o+2].type == TOKEN_FLOAT ||Tokens[o+2].type == TOKEN_SYMBOL){
-
-                    if(strcmp(Tokens[o+3].value,";") == 0 || strcmp(Tokens[o+5].value,";") == 0){
-
-                        for (int i = 0; i < VIrableCount; i++)
-                        {       
-                            if(strcmp(VairTable[i].name,Tokens[o].value) == 0){
-
-                                if(Tokens[o+2].type == TOKEN_SYMBOL){
-                                    printf("Tokens[o+2].type : %s\n",Tokens[o+3].value);
-
-                                    strcpy(VairTable[i].value.string ,Tokens[o+3].value);
-                                }
-                                else if(Tokens[o].type == TOKEN_INDENTIFIER && Tokens[o+2].type == TOKEN_NUMBER ){
-
-                                    VairTable[i].value.interger = (int)strtod(Tokens[o+2].value, NULL);
-                                }
-                                else if (Tokens[o].type == TOKEN_INDENTIFIER && Tokens[o+2].type == TOKEN_FLOAT){
-
-                                    VairTable[i].value.decemal =(float)strtod(Tokens[o+2].value,NULL);
-                                }
-                                else{
-
-                                    printf("Declaratoins Bad ..\n");
-                                }
-                                
-                            }
-                        }
-                        
-                    }
-                }
-            }
-            else{
-
-            }
-        }
+        
     }
-    for (int i = 0; i < VIrableCount; i++)
+    if(valid == 1 && error == -1){
+        printf("validations Good \n");
+
+        for (int i = 0; i < VIrableCount; i++)
     {
         printf("Name : %s\n",VairTable[i].name);
 
@@ -464,15 +497,8 @@ int VIrableCount = 0;
         }
         printf("-------------\n");
     }
-    if(valid == 1){
-        printf("validations Good \n");
     }else{
         printf("validations bad \n");
-    }
-    if(error != -1){
-        printf("Error at token : %d\n",error);
-    }else{
-        printf("No errors found :%d\n",error);
     }
     
     return 0;

@@ -5,6 +5,12 @@
   <strong>A Programming Language Built From Scratch in C.</strong>
 </p>
 
+## Team-developers
+
+<p align="start">
+  <strong>Main developer is Me </strong>
+</p>
+
 ## About
 
 **Rons** is an experimental programming language developed in C, with the goal of exploring how programming languages work internally.
