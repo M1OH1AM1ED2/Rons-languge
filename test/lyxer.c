@@ -148,7 +148,7 @@ Token ISToken(char token[]){
     }
 }
 int main() {
-    char code[] = " int gg = 33 ; int ff = gg;res gg = 66; int y = gg;";
+    char code[] = "float x = 3.14; float y = x; res x = 44.33; float z = x;";
     Token Tokens[100];
     int count = 0;
     int Xize = strlen(code);
@@ -266,19 +266,9 @@ int VIrableCount = 0;
 
                                                 VIrableCount++;
 
-                                            }else{
-                                               for (int i = 0; i < VIrableCount; i++)
-                                               {
-                                                if(strcmp(VairTable[i].name,Tokens[o+3].value) == 0 ){
-
-                                                    printf("Error no Virable called [ %s ]\n",Tokens[o+3].value);
-
-                                                }
-                                               }
                                             }
                                         }
                                     }
-                                    
                                     else if(Tokens[o+3].type == TOKEN_NUMBER  ){
 
                                         strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
@@ -328,7 +318,27 @@ int VIrableCount = 0;
 
                 if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0 ){
                     
-                    if(Tokens[o+3].type == TOKEN_SYMBOL && strcmp(Tokens[o+3].value,"'") == 0 ){
+                    if(Tokens[o+3].type == TOKEN_INDENTIFIER){
+                        for (int v = 0; v < VIrableCount; v++)
+                        {
+                            if(strcmp(VairTable[v].name ,Tokens[o+3].value)== 0){
+
+                                strcpy(VairTable[VIrableCount].value.string,VairTable[v].value.string);
+
+                                strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
+
+                                VairTable[VIrableCount].type = TOKEN_INDENTIFIER;
+
+                                valid = 1 ;
+
+                                VIrableCount++;
+
+                            }
+                        }
+                        
+                    }else{
+
+                        if(Tokens[o+3].type == TOKEN_SYMBOL && strcmp(Tokens[o+3].value,"'") == 0){
 
                         if(Tokens[o+4].type == TOKEN_INDENTIFIER){
 
@@ -343,7 +353,7 @@ int VIrableCount = 0;
                                         error +4;
 
                                         valid = 0;
-                                        
+
                                     }else{
                                         strcpy(VairTable[VIrableCount].name,Tokens[o+1].value);
 
@@ -375,6 +385,7 @@ int VIrableCount = 0;
                         error = o +2 ;
                         printf("Error: Expected ''' after string\n");
                     }
+                    }
                 }
                 else{
                     error = o +1 ;
@@ -392,35 +403,57 @@ int VIrableCount = 0;
 
                 if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0 ){
 
-                    if(Tokens[o+3].type == TOKEN_FLOAT ){
+                    if(Tokens[o+3].type == TOKEN_INDENTIFIER){
 
-                        if(strcmp(Tokens[o+4].value,";") == 0){
+                        for (int f = 0; f < VIrableCount; f++)
+                        {
+                            if(strcmp(VairTable[f].name ,Tokens[o+3].value) == 0){
 
-                            if(strcmp(VairTable[VIrableCount].name ,Tokens[o+1].value) == 0){
+                                VairTable[VIrableCount].value.decemal = VairTable[f].value.decemal;
 
-                                printf("Error : Vaiarble already declared [%s]\n",Tokens[o+1].value);
-                                error +4;
-
-                            }else{
-                                
-                                strcpy(VairTable[VIrableCount].name,Tokens[o+1].value);
-
-                                VairTable[VIrableCount].value.decemal = (float)strtod(Tokens[o+3].value,NULL) ;
+                                strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
 
                                 VairTable[VIrableCount].type = TOKEN_FLOAT;
 
+                                valid = 1 ;
+
                                 VIrableCount++;
-                                valid = 1;
+
+                            }
+                        }
+                        
+                    }else{
+
+                        if(Tokens[o+3].type == TOKEN_FLOAT ){
+
+                            if(strcmp(Tokens[o+4].value,";") == 0){
+
+                                if(strcmp(VairTable[VIrableCount].name ,Tokens[o+1].value) == 0){
+
+                                    printf("Error : Vaiarble already declared [%s]\n",Tokens[o+1].value);
+                                    error +4;
+
+                                }else{
+                                    
+                                    strcpy(VairTable[VIrableCount].name,Tokens[o+1].value);
+
+                                    VairTable[VIrableCount].value.decemal = (float)strtod(Tokens[o+3].value,NULL) ;
+
+                                    VairTable[VIrableCount].type = TOKEN_FLOAT;
+
+                                    VIrableCount++;
+                                    valid = 1;
+                                }
+                            }
+                            else{
+                                error = o + 4 ;
+                                printf("Error: Expected ';' after Float\n");
                             }
                         }
                         else{
-                            error = o + 4 ;
-                            printf("Error: Expected ';' after Float\n");
+                            error = o + 2 ;
+                            printf("Error: Expected Float after '='\n");
                         }
-                    }
-                    else{
-                        error = o + 2 ;
-                        printf("Error: Expected Float after '='\n");
                     }
                 }
                 else{
@@ -489,7 +522,7 @@ int VIrableCount = 0;
 
         if(VairTable[i].type == TOKEN_FLOAT ){
             
-            printf("Value : %0.3f\n",VairTable[i].value.decemal);
+            printf("Value : %.2f\n",VairTable[i].value.decemal);
         }
         else if (VairTable[i].type == TOKEN_NUMBER){
 
