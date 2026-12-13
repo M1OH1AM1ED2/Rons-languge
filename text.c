@@ -3,35 +3,15 @@
 #include <ctype.h>
 
 int main(){
+    int x = 9;
 
-    char code[] = "int num = 19 ;";
+    int y = x;
 
-    int Xize = strlen(code);
+    x = 10;
 
-    char All[100][100] = {0};
+    int z = x;
 
-    int e = 0;
-    int f = 0;
-
-    for (int i = 0; i < Xize; i++)
-    {
-        if (isspace((unsigned char)code[i]) != 0) {
-            All[e][f] = '\0';
-            e++;
-            f = 0;
-        }
-        else {
-            All[e][f] = code[i];
-            f++;
-        }
-    }
-
-    All[e][f] = '\0';
-
-    for (int x = 0; x <= e; x++)
-    {
-        printf("%s\n", All[x]);
-    }
-
-    return 0;
+    printf("x: %d\n", x);
+    printf("y: %d\n", y);
+    printf("z: %d\n", z);   
 }

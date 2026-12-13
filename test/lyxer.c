@@ -148,7 +148,7 @@ Token ISToken(char token[]){
     }
 }
 int main() {
-    char code[] = " str num = 'ma' ;res num = 'ni' ;res num = 'ga' ;res num = 'black' ;";
+    char code[] = " int gg = 33 ; int ff = gg;res gg = 66; int y = gg;";
     Token Tokens[100];
     int count = 0;
     int Xize = strlen(code);
@@ -226,52 +226,8 @@ int VIrableCount = 0;
 
     for (int o = 0; o < count; o++)
     {
-        if (strcmp(Tokens[o].value,"res") == 0){
-           // printf("Tokens[o].value : %s\n",Tokens[o].value);
-           // printf("Tokens[1].value : %s\n",Tokens[o+1].value);
-
-           // printf("Tokens[2].value : %s\n",Tokens[o+2].value);
-          //  printf("Tokens[3].value : %s\n",Tokens[o+3].type);
-           // printf("Tokens[4].value : %s\n",Tokens[o+4].value);
-
-            if(Tokens[o+1].type == TOKEN_INDENTIFIER ){
-                /*
-                problem with break statement in the for loop when the variable is not found in the VairTable,
-                    it should continue to the next iteration instead of breaking out of the loop entirely.
-                        This can be fixed by using a flag to indicate whether the variable
-                            was found and only breaking if it was found.
-                */
-                if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0){
-
-                    if(Tokens[o+3].type == TOKEN_NUMBER || Tokens[o+3].type == TOKEN_FLOAT || Tokens[o+3].type == TOKEN_SYMBOL && strcmp(Tokens[o+3].value,"'") == 0 ){
-
-                        for (int i = 0; i < VIrableCount; i++)
-                        {        
-                            if(strcmp(VairTable[i].name,Tokens[o+1].value) == 0){
-                                if(  Tokens[o+4].type == TOKEN_INDENTIFIER ){
-                                 //   printf("Tokens[o+2].type : %s\n",Tokens[o+4].value);
-
-                                    strcpy(VairTable[i].value.string ,Tokens[o+4].value);
-                                }
-
-                                else if(Tokens[o+1].type == TOKEN_INDENTIFIER && Tokens[o+3].type == TOKEN_NUMBER ){
-
-                                    VairTable[i].value.interger = (int)strtod(Tokens[o+3].value, NULL);
-                                }
-                                else if (Tokens[o+1].type == TOKEN_INDENTIFIER && Tokens[o+3].type == TOKEN_FLOAT){
-
-                                    VairTable[i].value.decemal =(float)strtod(Tokens[o+3].value,NULL);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            else{
-                
-            }
-        }
-        else if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"int") == 0){
+        
+         if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"int") == 0){
 
             if(o + 4 < count){
 
@@ -295,8 +251,7 @@ int VIrableCount = 0;
                                             break;
                                         }
                                     }
-                                    if(Tokens[o+3].type == TOKEN_INDENTIFIER && strcmp(VairTable[VIrableCount].name,Tokens[o+3].value) != 0 ){
-
+                                    if(Tokens[o+3].type == TOKEN_INDENTIFIER  ){
                                         for (int y = 0; y < VIrableCount; y++)
                                         {
                                             if( strcmp(VairTable[y].name,Tokens[o+3].value) == 0 ){
@@ -309,31 +264,33 @@ int VIrableCount = 0;
 
                                                 valid = 1 ;
 
+                                                VIrableCount++;
+
                                             }else{
                                                for (int i = 0; i < VIrableCount; i++)
                                                {
-                                                if(strcmp(VairTable[i].name,Tokens[i+3].value) == 0 ){
+                                                if(strcmp(VairTable[i].name,Tokens[o+3].value) == 0 ){
 
                                                     printf("Error no Virable called [ %s ]\n",Tokens[o+3].value);
-
-                                                    valid = 0;
-
-                                                    error = 0+31;
 
                                                 }
                                                }
                                             }
                                         }
                                     }
-                                    else{
-                                    }
+                                    
+                                    else if(Tokens[o+3].type == TOKEN_NUMBER  ){
+
                                         strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
 
                                         VairTable[VIrableCount].type = TOKEN_NUMBER;
+
+                                        VairTable[VIrableCount].value.interger = (int)strtod(Tokens[o+3].value,NULL);
                                         
                                         VIrableCount++;
                                         
                                         valid = 1;
+                                    }
                                 }
                                 else{
                                     error = o +4 ;
@@ -382,8 +339,11 @@ int VIrableCount = 0;
                                     if(strcmp(VairTable[VIrableCount].name ,Tokens[o+1].value) == 0){
 
                                         printf("Error : Vaiarble already declared [%s]\n",Tokens[o+1].value);
+
                                         error +4;
+
                                         valid = 0;
+                                        
                                     }else{
                                         strcpy(VairTable[VIrableCount].name,Tokens[o+1].value);
 
@@ -392,6 +352,7 @@ int VIrableCount = 0;
                                         VairTable[VIrableCount].type = TOKEN_INDENTIFIER;
 
                                         VIrableCount++;
+
                                         valid = 1;
                                     }
                                 }
@@ -470,6 +431,49 @@ int VIrableCount = 0;
             else{
                 error = o  ;
                 printf("Error: Expected identifier after keyword\n");
+            }
+        }
+        else if (strcmp(Tokens[o].value,"res") == 0){
+
+            if(Tokens[o+1].type == TOKEN_INDENTIFIER ){
+
+                if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0){
+
+                    if(Tokens[o+3].type == TOKEN_NUMBER || Tokens[o+3].type == TOKEN_FLOAT || Tokens[o+3].type == TOKEN_SYMBOL && strcmp(Tokens[o+3].value,"'") == 0 ){
+
+                        for (int i = 0; i < VIrableCount; i++)
+                        {        
+                            if(strcmp(VairTable[i].name,Tokens[o+1].value) == 0){
+
+                                if(  Tokens[o+4].type == TOKEN_INDENTIFIER ){
+
+                                    strcpy(VairTable[i].value.string ,Tokens[o+4].value);
+                                }
+
+                                else if(Tokens[o+1].type == TOKEN_INDENTIFIER && Tokens[o+3].type == TOKEN_NUMBER ){
+
+                                    VairTable[i].value.interger = (int)strtod(Tokens[o+3].value, NULL);
+                                }
+                                else if (Tokens[o+1].type == TOKEN_INDENTIFIER && Tokens[o+3].type == TOKEN_FLOAT){
+
+                                    VairTable[i].value.decemal =(float)strtod(Tokens[o+3].value,NULL);
+                                }
+                            }
+                            else{
+                                printf("Error: Variable not found [%s]\n",Tokens[o+1].value);
+                            }
+                        }
+                    }
+                    else{
+                        printf("Error: Expected number or float after '='\n");
+                    }
+                }
+                else{
+                    printf("Error: Expected operator after identifier\n");
+                }
+            }
+            else{
+                printf("Error: Expected identifier after 'res'\n");
             }
         }
         
