@@ -223,7 +223,7 @@ int main() {
     Table TABLO;
 Table VairTable[300];
 int VIrableCount = 0;
-
+//arithmetic Expression
     for (int o = 0; o < count; o++)
     {
         
