@@ -147,8 +147,7 @@ Token ISToken(char token[]){
         return Vlu;
     }
 }
-int main() {
-    char code[] = "float x = 3.14; float y = x; res x = 44.33; float z = x;";
+void Lexer_Ron(char code[]) {
     Token Tokens[100];
     int count = 0;
     int Xize = strlen(code);
@@ -199,8 +198,8 @@ int main() {
     }
     for (int x = 0; x <= e; x++) {
         Token num = ISToken(All[x]);
-        //printf("%s : ",num.value);
-        //printf("%d \n",num.type);
+        //p//rintf("%s : ",num.value);
+        //p//rintf("%d \n",num.type);
         strcpy(Tokens[count].value,num.value);
         Tokens[count].type = num.type;
         count++;
@@ -227,7 +226,7 @@ int VIrableCount = 0;
     for (int o = 0; o < count; o++)
     {
         
-         if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"int") == 0){
+         if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"int") == 0 ){
 
             if(o + 4 < count){
 
@@ -235,11 +234,11 @@ int VIrableCount = 0;
 
                     if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0 ){
 
-                        if(Tokens[o+3].type == TOKEN_NUMBER  ||Tokens[o+3].type == TOKEN_INDENTIFIER  ){
+                        if(Tokens[o+3].type == TOKEN_NUMBER  || Tokens[o+3].type == TOKEN_INDENTIFIER  ){
 
-                            if(Tokens[o+4].type == TOKEN_SYMBOL ){
+                            if(Tokens[o+4].type == TOKEN_SYMBOL || Tokens[o+4].type == TOKEN_OPERATOR ){
 
-                                if(strcmp(Tokens[o+4].value,";") == 0){
+                                if(strcmp(Tokens[o+4].value,";") == 0 || strcmp(Tokens[o+6].value,";") == 0) {
 
                                     for (int d = 0; d <= VIrableCount; d++)
                                     {
@@ -251,7 +250,8 @@ int VIrableCount = 0;
                                             break;
                                         }
                                     }
-                                    if(Tokens[o+3].type == TOKEN_INDENTIFIER  ){
+                                    if(Tokens[o+3].type == TOKEN_INDENTIFIER  && Tokens[o+4].type != TOKEN_OPERATOR){
+
                                         for (int y = 0; y < VIrableCount; y++)
                                         {
                                             if( strcmp(VairTable[y].name,Tokens[o+3].value) == 0 ){
@@ -269,14 +269,63 @@ int VIrableCount = 0;
                                             }
                                         }
                                     }
+                                    else if(Tokens[o+3].type == TOKEN_INDENTIFIER  && Tokens[o+4].type == TOKEN_OPERATOR && Tokens[o+5].type == TOKEN_NUMBER){
+                                        
+                                        for (int y = 0; y < VIrableCount; y++)
+                                        {
+                                            if( strcmp(VairTable[y].name,Tokens[o+3].value) == 0 ){
+
+                                                if(strcmp(Tokens[o+4].value,"+") == 0){
+
+                                                    VairTable[VIrableCount].value.interger = VairTable[y].value.interger + (int)strtod(Tokens[o+5].value,NULL);
+                                                }
+                                                else if(strcmp(Tokens[o+4].value,"-") == 0){
+
+                                                    VairTable[VIrableCount].value.interger = VairTable[y].value.interger - (int)strtod(Tokens[o+5].value,NULL);
+                                                }
+                                                else if(strcmp(Tokens[o+4].value,"*") == 0){
+
+                                                    VairTable[VIrableCount].value.interger = VairTable[y].value.interger * (int)strtod(Tokens[o+5].value,NULL);
+                                                }
+                                                else if(strcmp(Tokens[o+4].value,"/") == 0){
+
+                                                    VairTable[VIrableCount].value.interger = VairTable[y].value.interger / (int)strtod(Tokens[o+5].value,NULL);
+                                                }   
+                                                strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
+
+                                                VairTable[VIrableCount].type = TOKEN_NUMBER;
+
+                                                valid = 1 ;
+
+                                                VIrableCount++;
+
+                                            }
+                                        }
+                                    }
                                     else if(Tokens[o+3].type == TOKEN_NUMBER  ){
 
                                         strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
 
                                         VairTable[VIrableCount].type = TOKEN_NUMBER;
+                                        if(Tokens[o+4].type == TOKEN_OPERATOR && Tokens[o+5].type == TOKEN_NUMBER){
 
+                                            if(strcmp(Tokens[o+4].value,"+") == 0){
+                                                VairTable[VIrableCount].value.interger = (int)strtod(Tokens[o+3].value,NULL) + (int)strtod(Tokens[o+5].value,NULL);
+                                            }
+                                            else if(strcmp(Tokens[o+4].value,"-") == 0){
+                                                VairTable[VIrableCount].value.interger = (int)strtod(Tokens[o+3].value,NULL) - (int)strtod(Tokens[o+5].value,NULL);
+                                            }
+                                            else if(strcmp(Tokens[o+4].value,"*") == 0){
+                                                VairTable[VIrableCount].value.interger = (int)strtod(Tokens[o+3].value,NULL) * (int)strtod(Tokens[o+5].value,NULL);
+                                            }
+                                            else if(strcmp(Tokens[o+4].value,"/") == 0){
+                                                VairTable[VIrableCount].value.interger = (int)strtod(Tokens[o+3].value,NULL) / (int)strtod(Tokens[o+5].value,NULL);
+                                            }
+                                        }
+                                        else{
                                         VairTable[VIrableCount].value.interger = (int)strtod(Tokens[o+3].value,NULL);
                                         
+                                        }
                                         VIrableCount++;
                                         
                                         valid = 1;
@@ -312,7 +361,7 @@ int VIrableCount = 0;
                  printf("Error: Expected symbol after number\n");
                 }
         }
-        else if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"str") == 0){
+        else if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"str") == 0 && Tokens[o+4].type == TOKEN_SYMBOL){
 
             if(Tokens[o+1].type == TOKEN_INDENTIFIER){
 
@@ -397,74 +446,142 @@ int VIrableCount = 0;
                 printf("Error: Expected identifier after keyword\n");
             }
         }
-        else if (Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"float") == 0){
-
+        else if (Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"float") == 0 ){
             if(Tokens[o+1].type == TOKEN_INDENTIFIER){
+                if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0){
+                    if(Tokens[o+3].type == TOKEN_FLOAT  || Tokens[o+3].type == TOKEN_INDENTIFIER){
+                        if(Tokens[o+3].type == TOKEN_INDENTIFIER  && Tokens[o+4].type == TOKEN_OPERATOR){
 
-                if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0 ){
+                            for (int y = 0; y < VIrableCount; y++)
+                            {
+                                if( strcmp(VairTable[y].name,Tokens[o+3].value) == 0 ){
+                                    if(Tokens[o+4].type == TOKEN_OPERATOR && Tokens[o+5].type == TOKEN_FLOAT){
 
-                    if(Tokens[o+3].type == TOKEN_INDENTIFIER){
+                                        if(strcmp(Tokens[o+4].value,"+") == 0){
 
-                        for (int f = 0; f < VIrableCount; f++)
-                        {
-                            if(strcmp(VairTable[f].name ,Tokens[o+3].value) == 0){
+                                            VairTable[VIrableCount].value.decemal = VairTable[y].value.decemal + (float)strtod(Tokens[o+5].value,NULL);
+                                        }
+                                        else if(strcmp(Tokens[o+4].value,"-") == 0){
 
-                                VairTable[VIrableCount].value.decemal = VairTable[f].value.decemal;
+                                            VairTable[VIrableCount].value.decemal = VairTable[y].value.decemal - (float)strtod(Tokens[o+5].value,NULL);
+                                        }
+                                        else if(strcmp(Tokens[o+4].value,"*") == 0){
 
-                                strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
+                                            VairTable[VIrableCount].value.decemal = VairTable[y].value.decemal * (float)strtod(Tokens[o+5].value,NULL);
+                                        }
+                                        else if(strcmp(Tokens[o+4].value,"/") == 0){
 
-                                VairTable[VIrableCount].type = TOKEN_FLOAT;
+                                            VairTable[VIrableCount].value.decemal = VairTable[y].value.decemal / (float)strtod(Tokens[o+5].value,NULL);
+                                        }   
+                                    }
+                                    else{
+                                        printf("Error: Expected operator after identifier\n");
+                                    }
 
-                                valid = 1 ;
-
-                                VIrableCount++;
-
-                            }
-                        }
-                        
-                    }else{
-
-                        if(Tokens[o+3].type == TOKEN_FLOAT ){
-
-                            if(strcmp(Tokens[o+4].value,";") == 0){
-
-                                if(strcmp(VairTable[VIrableCount].name ,Tokens[o+1].value) == 0){
-
-                                    printf("Error : Vaiarble already declared [%s]\n",Tokens[o+1].value);
-                                    error +4;
-
-                                }else{
-                                    
-                                    strcpy(VairTable[VIrableCount].name,Tokens[o+1].value);
-
-                                    VairTable[VIrableCount].value.decemal = (float)strtod(Tokens[o+3].value,NULL) ;
+                                    strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
 
                                     VairTable[VIrableCount].type = TOKEN_FLOAT;
 
+                                    valid = 1 ;
+
                                     VIrableCount++;
-                                    valid = 1;
+
                                 }
+                            }   
+                        }
+                        else if(Tokens[o+3].type == TOKEN_FLOAT  ){
+                            if (Tokens[o+4].type == TOKEN_OPERATOR && Tokens[o+5].type == TOKEN_FLOAT){
+
+                                if(strcmp(Tokens[o+4].value,"+") == 0){
+
+                                    VairTable[VIrableCount].value.decemal = (float)strtod(Tokens[o+3].value,NULL) + (float)strtod(Tokens[o+5].value,NULL);
+                                }
+                                else if(strcmp(Tokens[o+4].value,"-") == 0){
+
+                                    VairTable[VIrableCount].value.decemal = (float)strtod(Tokens[o+3].value,NULL) - (float)strtod(Tokens[o+5].value,NULL);
+                                }
+                                else if(strcmp(Tokens[o+4].value,"*") == 0){
+
+                                    VairTable[VIrableCount].value.decemal = (float)strtod(Tokens[o+3].value,NULL) * (float)strtod(Tokens[o+5].value,NULL);
+                                }
+                                else if(strcmp(Tokens[o+4].value,"/") == 0){
+
+                                    VairTable[VIrableCount].value.decemal = (float)strtod(Tokens[o+3].value,NULL) / (float)strtod(Tokens[o+5].value,NULL);
+                                }   
                             }
                             else{
-                                error = o + 4 ;
-                                printf("Error: Expected ';' after Float\n");
+                                VairTable[VIrableCount].value.decemal = (float)strtod(Tokens[o+3].value,NULL);
                             }
-                        }
-                        else{
-                            error = o + 2 ;
-                            printf("Error: Expected Float after '='\n");
+                            strcpy(VairTable[VIrableCount].name, Tokens[o+1].value);
+
+                            VairTable[VIrableCount].type = TOKEN_FLOAT;
+
+
+                            VIrableCount++;
+
+                            valid = 1;
                         }
                     }
                 }
-                else{
-                    error = o + 1 ;
-                    printf("Error: Expected operator after identifier\n");
-                }
             }
-            else{
-                error = o  ;
-                printf("Error: Expected identifier after keyword\n");
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         }
         else if (strcmp(Tokens[o].value,"res") == 0){
 
@@ -482,7 +599,6 @@ int VIrableCount = 0;
 
                                     strcpy(VairTable[i].value.string ,Tokens[o+4].value);
                                 }
-
                                 else if(Tokens[o+1].type == TOKEN_INDENTIFIER && Tokens[o+3].type == TOKEN_NUMBER ){
 
                                     VairTable[i].value.interger = (int)strtod(Tokens[o+3].value, NULL);
@@ -509,34 +625,31 @@ int VIrableCount = 0;
                 printf("Error: Expected identifier after 'res'\n");
             }
         }
-        
     }
     if(valid == 1 && error == -1){
         printf("validations Good \n");
 
         for (int i = 0; i < VIrableCount; i++)
-    {
-        printf("Name : %s\n",VairTable[i].name);
+        {
+            printf("Name : %s\n",VairTable[i].name);
 
-        printf("Type : %d\n",VairTable[i].type);
+            printf("Type : %d\n",VairTable[i].type);
 
-        if(VairTable[i].type == TOKEN_FLOAT ){
-            
-            printf("Value : %.2f\n",VairTable[i].value.decemal);
+            if(VairTable[i].type == TOKEN_FLOAT ){
+                
+                printf("Value : %.2f\n",VairTable[i].value.decemal);
+            }
+            else if (VairTable[i].type == TOKEN_NUMBER){
+
+                printf("Value : %d\n",VairTable[i].value.interger);
+
+            }else{
+
+                printf("Value : %s\n",VairTable[i].value.string);
+            }
+            printf("-------------\n");
         }
-        else if (VairTable[i].type == TOKEN_NUMBER){
-
-            printf("Value : %d\n",VairTable[i].value.interger);
-
-        }else{
-
-            printf("Value : %s\n",VairTable[i].value.string);
-        }
-        printf("-------------\n");
-    }
     }else{
         printf("validations bad \n");
     }
-    
-    return 0;
 }

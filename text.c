@@ -3,11 +3,11 @@
 #include <ctype.h>
 
 int main(){
-    int x = 9;
+    int x = 9 + 3 + 3;
 
     int y = x;
 
-    x = 10;
+   // x = 10;
 
     int z = x;
 

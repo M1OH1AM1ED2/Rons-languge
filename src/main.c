@@ -1,20 +1,10 @@
 #include <stdio.h>
 #include <string.h>
 
+void Lexer_Ron(char code[]);
 int main() {
     
-    char code[]="int num = 19;";
-
-    int counting = strlen(code);
-
-    printf("%s\n",code);
-
-    printf("%d\n",counting);
-
-    printf("%c\n",code[0]);
-
-    printf("%c\n",code[counting -1]);
-
+    Lexer_Ron("float x = 1.1 + 0.0; res x = 2.2; float y = x + 9.0 - 2.1; float z = x + 1.1;"); // create operator
 
     return 0;
 
