@@ -361,10 +361,10 @@ int VIrableCount = 0;
                  printf("Error: Expected symbol after number\n");
                 }
         }
-        else if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"str") == 0 && Tokens[o+4].type == TOKEN_SYMBOL){
+        else if(Tokens[o].type == TOKEN_KEYWORD && strcmp(Tokens[o].value,"str") == 0 && Tokens[o+3].type == TOKEN_SYMBOL){
+                printf("Identifier : %s\n",Tokens[o+1].value);
 
             if(Tokens[o+1].type == TOKEN_INDENTIFIER){
-
                 if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0 ){
                     
                     if(Tokens[o+3].type == TOKEN_INDENTIFIER){
@@ -524,64 +524,6 @@ int VIrableCount = 0;
                     }
                 }
             }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         }
         else if (strcmp(Tokens[o].value,"res") == 0){
 
@@ -589,7 +531,7 @@ int VIrableCount = 0;
 
                 if(Tokens[o+2].type == TOKEN_OPERATOR && strcmp(Tokens[o+2].value,"=") == 0){
 
-                    if(Tokens[o+3].type == TOKEN_NUMBER || Tokens[o+3].type == TOKEN_FLOAT || Tokens[o+3].type == TOKEN_SYMBOL && strcmp(Tokens[o+3].value,"'") == 0 ){
+                    if(Tokens[o+3].type == TOKEN_NUMBER || Tokens[o+3].type == TOKEN_FLOAT || Tokens[o+3].type == TOKEN_SYMBOL && strcmp(Tokens[o+3].value,"'") == 0 || Tokens[o+3].type == TOKEN_INDENTIFIER ){
 
                         for (int i = 0; i < VIrableCount; i++)
                         {        
