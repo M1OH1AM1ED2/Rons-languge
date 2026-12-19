@@ -3,11 +3,14 @@
 
 void Lexer_Ron(char code[]);
 int main() {
-    
-    Lexer_Ron("str y = 'hello'; res y = 'niga';"); // create operator
 
-    return 0;
+  Lexer_Ron(
 
+      " int  x = 9;"
 
+      "int f = 3;"
 
+  );
+
+  return 0;
 }

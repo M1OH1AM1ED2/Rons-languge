@@ -2,9 +2,9 @@
 // <<<<<<<<<<<<<<<<<<<<<<<<<<|
 // [ Ron ptograming lungage  |
 // <<<<<<<<<<<<<<<<<<<<<<<<<<|
-import { system.ro }
+::<import> { system.ro }
 
-import { inpout.ro }
+::<import> { inpout.ro }
 
 drag int main(){
 

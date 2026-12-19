@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Build Project (Make)",
+    "command": "make",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+
+  {
+    "label": "Run C",
+    "command": "bash -c 'gcc -g -Wall -Wextra \"$ZED_WORKTREE_ROOT/src/main.c\" \"$ZED_WORKTREE_ROOT/test/lexer.c\" -o \"$ZED_WORKTREE_ROOT/Ron\" 2>/dev/null && clear && \"$ZED_WORKTREE_ROOT/Ron\"'",
+    "save": "current",
+    "reveal": "always"
+  }
+
+
+
+]
