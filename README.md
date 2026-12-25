@@ -370,20 +370,6 @@ quality.
 -   [ ] Example programs.
 -   [ ] Release versions.
 
-## 🤝 Contributing
-
-Rons is a learning-focused project, and suggestions, bug reports, and
-contributions are welcome.
-
-If you want to contribute:
-
-1.  Fork the repository.
-2.  Create a branch for your change.
-3.  Make a focused improvement.
-4.  Test the affected functionality.
-5.  Open a pull request describing the change.
-
-For larger changes, open an issue first so the design can be discussed.
 
 ## 🐛 Reporting Bugs
 
@@ -407,12 +393,30 @@ These topics are useful for understanding the ideas behind Rons:
 -   Interpreters and runtime design.
 -   Memory management in C.
 
-## 📄 License
+## 🔒 Copyright & License
 
-No license has been specified yet. Until a license is added to the
-repository, you should not assume that the code is available for
-unrestricted reuse, modification, or redistribution.
+**Copyright © 2026 Mohamad. All Rights Reserved.**
 
+Rons is a proprietary programming language. Its source code, design, architecture, documentation, and associated materials are the intellectual property of its author.
+
+No person or organization is permitted to do any of the following without prior written permission from the copyright holder:
+
+- Copy or redistribute the source code.
+- Modify, adapt, or create derivative works.
+- Rebrand, rename, or claim Rons as their own project.
+- Publish or distribute modified versions.
+- Use the project commercially.
+- Claim authorship or ownership of the original project.
+
+Viewing this repository does not grant permission to use, copy, modify, or redistribute its contents.
+
+All rights are reserved by the author.
+
+For licensing inquiries or written permission, contact the copyright holder through GitHub.
+
+**Project:** Rons Programming Language  
+**Author:** Mohamad  
+**License:** Proprietary — All Rights Reserved
 ## 👨‍💻 Author
 
 **Mohamad --- Creator of Rons**
