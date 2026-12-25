@@ -423,12 +423,8 @@ unrestricted reuse, modification, or redistribution.
 
 ------------------------------------------------------------------------
 
-```{=html}
 <p align="center">
-```
-`<strong>`{=html}Rons --- Building a programming language, one step at a
-time.`</strong>`{=html}`<br>`{=html} `<sub>`{=html}Designed and
-implemented in C.`</sub>`{=html}
-```{=html}
+  <strong>Rons — Building a programming language, one step at a time.</strong>
+  <br>
+  <sub>Designed and implemented in C.</sub>
 </p>
-```
