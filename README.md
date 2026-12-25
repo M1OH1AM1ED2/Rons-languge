@@ -1,24 +1,21 @@
 # Rons Programming Language
 
-```{=html}
+# Rons Programming Language
+
 <p align="center">
-```
-`<img src="https://img.shields.io/badge/Language-Rons-orange?style=for-the-badge" alt="Rons Language">`{=html}
-`<img src="https://img.shields.io/badge/Implementation-C-blue?style=for-the-badge&logo=c" alt="Implemented in C">`{=html}
-`<img src="https://img.shields.io/badge/Status-In%20Development-yellow?style=for-the-badge" alt="In Development">`{=html}
-`<img src="https://img.shields.io/badge/Platform-Linux-lightgrey?style=for-the-badge&logo=linux" alt="Linux">`{=html}
-```{=html}
+  <img src="https://img.shields.io/badge/Language-Rons-orange?style=for-the-badge" alt="Rons Language">
+  <img src="https://img.shields.io/badge/Implementation-C-blue?style=for-the-badge&logo=c" alt="Implemented in C">
+  <img src="https://img.shields.io/badge/Status-In%20Development-yellow?style=for-the-badge" alt="In Development">
+  <img src="https://img.shields.io/badge/Platform-Linux-lightgrey?style=for-the-badge&logo=linux" alt="Linux">
 </p>
-```
-```{=html}
+
 <p align="center">
-```
-`<strong>`{=html}A programming language built from the ground up in
-C.`</strong>`{=html}`<br>`{=html} Learning how source code becomes
-meaningful instructions --- one token and one syntax rule at a time.
-```{=html}
+  <strong>A programming language built from the ground up in C.</strong>
+  <br>
+  Learning how source code becomes meaningful instructions — one token and one syntax rule at a time.
 </p>
-```
+
+---
 
 ------------------------------------------------------------------------
 
