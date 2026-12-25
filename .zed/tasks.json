@@ -5,14 +5,11 @@
     "cwd": "$ZED_WORKTREE_ROOT",
     "reveal": "always"
   },
-
   {
     "label": "Run C",
-    "command": "bash -c 'gcc -g -Wall -Wextra \"$ZED_WORKTREE_ROOT/src/main.c\" \"$ZED_WORKTREE_ROOT/test/lexer.c\" -o \"$ZED_WORKTREE_ROOT/Ron\" 2>/dev/null && clear && \"$ZED_WORKTREE_ROOT/Ron\"'",
+    "command": "gcc -std=c11 -g -Wall -Wextra -I\"$ZED_WORKTREE_ROOT/include\" \"$ZED_WORKTREE_ROOT/src/main.c\" \"$ZED_WORKTREE_ROOT/src/frontend/lexer/lexer.c\" \"$ZED_WORKTREE_ROOT/src/frontend/parser/parser.c\" -o \"$ZED_WORKTREE_ROOT/Ron_Languge\"  && \"$ZED_WORKTREE_ROOT/Ron_Languge\"",
+    "cwd": "$ZED_WORKTREE_ROOT",
     "save": "current",
     "reveal": "always"
   }
-
-
-
 ]

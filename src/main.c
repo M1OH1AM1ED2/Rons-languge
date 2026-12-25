@@ -1,16 +1,8 @@
-#include <stdio.h>
-#include <string.h>
+#include "/home/mohamad/Desktop/Ron_Languge/include/frontend/lexer/lexer.h"
 
-void Lexer_Ron(char code[]);
 int main() {
 
-  Lexer_Ron(
-
-      " int  x = 9;"
-
-      "int f = 3;"
-
-  );
+  Lexer_Ron("int mu = ( 5 + 3 )(7 - 8) ;");
 
   return 0;
 }
