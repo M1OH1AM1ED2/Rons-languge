@@ -63,7 +63,6 @@ void Start_Analays_Matimathique(Token Tokens[], int Count)
             break;
         }
     }
-
     for (int i = start; i < Count; i++)
     {
         if (Tokens[i].type == TOKEN_SEMICOLON)
@@ -72,18 +71,19 @@ void Start_Analays_Matimathique(Token Tokens[], int Count)
             break;
         }
     }
-
     if (start == -1 || end == -1)
     {
         printf("Syntax Error!\n");
         return;
     }
-
     if (Validate_Expression(Tokens, start, end))
         printf("Syntax Correct!\n");
     else
         printf("Syntax Error!\n");
 }
+
+
+
 
 void Ron_Parser(Token Tokens[],int Count){
 int pos = 0 ;

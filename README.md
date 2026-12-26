@@ -1,5 +1,37 @@
 # Rons Programming Language
 
+## 🔒 Copyright & License
+
+**Copyright © 2026 Mohamad. All Rights Reserved.**
+
+Rons is a proprietary programming language. Its source code, design, architecture, documentation, and associated materials are the intellectual property of its author.
+
+No person or organization is permitted to do any of the following without prior written permission from the copyright holder:
+
+- Copy or redistribute the source code.
+- Modify, adapt, or create derivative works.
+- Rebrand, rename, or claim Rons as their own project.
+- Publish or distribute modified versions.
+- Use the project commercially.
+- Claim authorship or ownership of the original project.
+
+Viewing this repository does not grant permission to use, copy, modify, or redistribute its contents.
+
+All rights are reserved by the author.
+
+For licensing inquiries or written permission, contact the copyright holder through GitHub.
+
+**Project:** Rons Programming Language  
+**Author:** Mohamad  
+**License:** Proprietary — All Rights Reserved
+## 👨‍💻 Author
+
+**Mohamad --- Creator of Rons**
+
+-   GitHub: [@M1OH1AM1ED2](https://github.com/M1OH1AM1ED2)
+-   Repository:
+    [Rons-languge](https://github.com/M1OH1AM1ED2/Rons-languge)
+
 # Rons Programming Language
 
 <p align="center">
@@ -393,37 +425,6 @@ These topics are useful for understanding the ideas behind Rons:
 -   Interpreters and runtime design.
 -   Memory management in C.
 
-## 🔒 Copyright & License
-
-**Copyright © 2026 Mohamad. All Rights Reserved.**
-
-Rons is a proprietary programming language. Its source code, design, architecture, documentation, and associated materials are the intellectual property of its author.
-
-No person or organization is permitted to do any of the following without prior written permission from the copyright holder:
-
-- Copy or redistribute the source code.
-- Modify, adapt, or create derivative works.
-- Rebrand, rename, or claim Rons as their own project.
-- Publish or distribute modified versions.
-- Use the project commercially.
-- Claim authorship or ownership of the original project.
-
-Viewing this repository does not grant permission to use, copy, modify, or redistribute its contents.
-
-All rights are reserved by the author.
-
-For licensing inquiries or written permission, contact the copyright holder through GitHub.
-
-**Project:** Rons Programming Language  
-**Author:** Mohamad  
-**License:** Proprietary — All Rights Reserved
-## 👨‍💻 Author
-
-**Mohamad --- Creator of Rons**
-
--   GitHub: [@M1OH1AM1ED2](https://github.com/M1OH1AM1ED2)
--   Repository:
-    [Rons-languge](https://github.com/M1OH1AM1ED2/Rons-languge)
 
 ------------------------------------------------------------------------
 
