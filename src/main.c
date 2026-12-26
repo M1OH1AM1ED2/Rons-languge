@@ -2,7 +2,7 @@
 
 int main() {
 
-  Lexer_Ron("int mu = ( 5 + 3 )(7 - 8) ;");
+  Lexer_Ron("int mu = ((5 + 3) + (7 - 8) - (6 / 6)) ;");
 
   return 0;
 }
