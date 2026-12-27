@@ -1,6 +1,5 @@
 #include <string.h>
 #include <ctype.h>
-#include <stdio.h>
 #include "/home/mohamad/Desktop/Ron_Languge/include/frontend/parser/parser.h"
 #include "/home/mohamad/Desktop/Ron_Languge/include/frontend/lexer/lexer.h"
 #include "/home/mohamad/Desktop/Ron_Languge/include/frontend/lexer/token.h"

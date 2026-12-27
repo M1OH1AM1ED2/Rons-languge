@@ -1,1 +1,39 @@
 
+                                                              RONS PARSER
+                                                                   |
+                                                                   v
+                                                              Find Expression Start
+                                                                   |
+                                                                   v
+                                                              Find Expression End
+                                                                   |
+                                                                   v
+                                                              Validate Expression
+                                                                   |
+                                                        +----------+----------+
+                                                        |                     |
+                                                        v                     v
+                                                  Expect Value          Expect Operator
+                                                        |                     |
+                                                        v                     v
+                                                 Number / Identifier       Operator
+                                                        |                     |
+                                                        v                     v
+                                                      Check                 Check
+                                                        |                     |
+                                                        +----------+----------+
+                                                                   |
+                                                                   v
+                                                              Parentheses
+                                                                   |
+                                                                   v
+                                                              Calculate Depth
+                                                                   |
+                                                                   v
+                                                              Recursive Call
+                                                                   |
+                                                                   v
+                                                              Return Result
+                                                                   |
+                                                                   v
+                                                              Syntax Correct/Error
