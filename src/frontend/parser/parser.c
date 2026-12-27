@@ -36,10 +36,7 @@ void Start_Analays_Matimathique(Token Tokens[], int start,int end){
                                  int _OP = _End+1;
                                  if (Tokens[_OP+1].type == TOKEN_LEFT_PAREN) {
 
-
                                  }
-                             }{
-
                              }
                         }
                     }
