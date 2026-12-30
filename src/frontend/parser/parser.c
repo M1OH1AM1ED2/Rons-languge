@@ -5,68 +5,82 @@
 #include <string.h>
 #include <stdlib.h>
 
-void Do_Operatoro_And_Return_Value (int First_number,char Operator[],int Last_number){
-    printf("%d : %s : %d\n",First_number,Operator,Last_number);
-
-    if (strcmp(Operator,"+") == 0) {
-
-        printf("=============> [ %d ]\n",First_number + Last_number) ;
-
-        printf("_____________________\n");
+int Do_Operatoro_And_Return_Value(
+    int First_number,
+    char Operator[],
+    int Last_number
+) {
+    if (strcmp(Operator, "+") == 0) {
+        return First_number + Last_number;
     }
+    if (strcmp(Operator, "-") == 0) {
+        return First_number - Last_number;
+    }
+    if (strcmp(Operator, "*") == 0) {
+        return First_number * Last_number;
+    }
+    if (strcmp(Operator, "/") == 0) {
+        if (Last_number == 0) {
+            printf("Math Error: Division by zero\n");
+            return 0;
+        }
+        return First_number / Last_number;
+    }
+    return 0;
 }
 void Start_Analays_Matimathique(Token Tokens[], int start,int end){
-   // printf("%s : %d\n",Tokens[start].value,start);
-   // printf("%s : %d\n",Tokens[end].value,end);
-    if (Tokens[start+1].type == TOKEN_NUMBER)  {
-        int Firs_NU = (int)strtod(Tokens[start+1].value, NULL);
-        int First_plas = start+1;
-        if (Tokens[First_plas+1].type == TOKEN_OPERATOR) {
+    printf("%s : %d\n",Tokens[start].value,start);
+    printf("%s : %d\n",Tokens[end].value,end);
+    if (Tokens[start].type == TOKEN_LEFT_PAREN) {
+        // printf("%s : %d\n",Tokens[start].value,start);
+        // printf("%s : %d\n",Tokens[end].value,end);
 
-            int _OP_ = First_plas +1;
-            if (Tokens[_OP_+1].type == TOKEN_NUMBER) {
-                int _Last_Num = (int)strtod(Tokens[_OP_+1].value, NULL);
-                int _last_plas = _OP_+1;
-                if (Tokens[_last_plas+1].type == TOKEN_SEMICOLON || Tokens[_last_plas+1].type == TOKEN_RIGHT_PAREN) {
-                   // printf("niga\n");
 
-                    Do_Operatoro_And_Return_Value(Firs_NU,Tokens[_OP_].value,_Last_Num);
+        if (Tokens[start+1].type == TOKEN_NUMBER )  {
+            int Firs_NU = (int)strtod(Tokens[start+1].value, NULL);
+            int First_plas = start+1;
+            if (Tokens[First_plas+1].type == TOKEN_OPERATOR) {
 
+                int _OP_ = First_plas +1;
+                if (Tokens[_OP_+1].type == TOKEN_NUMBER) {
+                    int _Last_Num = (int)strtod(Tokens[_OP_+1].value, NULL);
+                    int _last_plas = _OP_+1;
+                    if ( Tokens[_last_plas+1].type == TOKEN_RIGHT_PAREN && _last_plas+1 == end) {
+                       // printf("niga\n");
+                        Do_Operatoro_And_Return_Value(Firs_NU,Tokens[_OP_].value,_Last_Num);
+                    }
+                    else if (Tokens[_last_plas+2].type == TOKEN_OPERATOR) {
+                        int STT = _last_plas+2;
+                        Start_Analays_Matimathique(Tokens,STT,STT+1);
+                    }
+                    else if (Tokens[_last_plas+2].type == TOKEN_SEMICOLON ) {
+                        printf("hell yah \n");
+                    }
                 }
-                else {
-
-                }
-
             }
         }
-    }
-    else if (Tokens[start+1].type == TOKEN_LEFT_PAREN) {
-        int _Sr = start+1;
-        for (int x = 0 ; x < end; x++) {
-            if (Tokens[_Sr+1].type == TOKEN_NUMBER) {
-                int Firstnum  =  _Sr+1;
-                if (Tokens[Firstnum+1].type ==  TOKEN_OPERATOR && strcmp(Tokens[Firstnum+1].value,"=") != 0) {
-                     int _Op = Firstnum+1;
-                     if (Tokens[_Op+1].type == TOKEN_NUMBER) {
-                         int LastNum = _Op+1;
-                         if (Tokens[LastNum+1].type == TOKEN_RIGHT_PAREN) {
-                             int _End = LastNum+1;
-                             if (Tokens[_End+1].type == TOKEN_SEMICOLON ) {
-                                 Do_Operatoro_And_Return_Value((int)strtod(Tokens[Firstnum].value, NULL),Tokens[_Op].value,(int)strtod(Tokens[LastNum].value, NULL));
+        else if (Tokens[start+1].type == TOKEN_LEFT_PAREN) {
 
-                             }
-                             else if (Tokens[_End+1].type == TOKEN_OPERATOR ) {
-                                 Do_Operatoro_And_Return_Value((int)strtod(Tokens[Firstnum].value, NULL),Tokens[_Op].value,(int)strtod(Tokens[LastNum].value, NULL));
-                                 int _OP = _End+1;
-                                 if (Tokens[_OP+1].type == TOKEN_LEFT_PAREN) {
-                                     //printf("niga\n");
-                                     int Firs_P = _OP+1;
-                                     int Last_P = Firs_P +4;
-                                     Start_Analays_Matimathique(Tokens,Firs_P,Last_P);
+            int _Sr = start + 1;
+            int deep = 0;
 
-                                 }
-                             }
-                        }
+            for (int x = _Sr; x <= end; x++) {
+
+                if (Tokens[x].type == TOKEN_LEFT_PAREN) {
+                    deep++;
+                }
+
+                else if (Tokens[x].type == TOKEN_RIGHT_PAREN) {
+                    deep--;
+
+                    if (deep == 0) {
+                        int Last_P = x;
+
+                        printf("Start: %d\n", _Sr);
+                        printf("End: %d\n", Last_P);
+                        Start_Analays_Matimathique(Tokens, _Sr, Last_P);
+
+                        break;
                     }
                 }
             }
@@ -93,14 +107,12 @@ void Validate_Expression(Token Tokens[],int Count){
     else {
         printf("Envalidate Expression \n");
     }
-
 }
-
 void Ron_Parser(Token Tokens[],int Count){
 int pos = 0 ;
 //Table Virable[100];
 //int VirableAcount = 0 ;
-   for (int i = 0; i < Count; i++) {
+   for (int i = 0; i <= Count; i++) {
 
        if (Tokens[pos].type == TOKEN_KEYWORD && strcmp(Tokens[pos].value,"int") == 0) {
 
@@ -111,7 +123,7 @@ int pos = 0 ;
                if (Tokens[pos].type == TOKEN_OPERATOR && strcmp(Tokens[pos].value,"=") == 0) {
 
                    pos++;
-                   if (Tokens[pos].type == TOKEN_LEFT_PAREN ||Tokens[pos].type == TOKEN_RIGHT_PAREN ) {
+                   if (Tokens[pos].type == TOKEN_LEFT_PAREN  ) {
                        Validate_Expression(Tokens,Count);
                    }
                    else {

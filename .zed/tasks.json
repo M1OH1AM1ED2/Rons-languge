@@ -7,7 +7,7 @@
   },
   {
     "label": "Run C",
-    "command": "gcc -std=c11 -g -Wall -Wextra -I\"$ZED_WORKTREE_ROOT/include\" \"$ZED_WORKTREE_ROOT/src/main.c\" \"$ZED_WORKTREE_ROOT/src/frontend/lexer/lexer.c\" \"$ZED_WORKTREE_ROOT/src/frontend/parser/parser.c\" -o \"$ZED_WORKTREE_ROOT/Ron_Languge\"  && \"$ZED_WORKTREE_ROOT/Ron_Languge\"",
+    "command": "gcc -std=c11 -g -Wall -Wextra -I\"$ZED_WORKTREE_ROOT/include\" \"$ZED_WORKTREE_ROOT/src/main.c\" \"$ZED_WORKTREE_ROOT/src/frontend/lexer/lexer.c\" \"$ZED_WORKTREE_ROOT/src/frontend/parser/parser.c\" -o \"$ZED_WORKTREE_ROOT/Ron_Languge\" && clear && \"$ZED_WORKTREE_ROOT/Ron_Languge\"",
     "cwd": "$ZED_WORKTREE_ROOT",
     "save": "current",
     "reveal": "always"

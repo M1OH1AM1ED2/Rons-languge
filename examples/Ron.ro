@@ -1,0 +1,9 @@
+:< import >: { Drag:main.ro }
+
+drag void::main()=> intiger {
+
+    str var = 'hello world';
+
+    SeeOut("<pu>",var);
+
+}

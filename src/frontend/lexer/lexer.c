@@ -403,7 +403,9 @@ void Lexer_Ron(char code[]) {
     for (int x = 0; x < e; x++) {// create operator
         Token num = ISToken(All[x]);
         //printf("%s : ",num.value);
-        //printf("%d \n",num.type);
+        //printf("%d :",num.type);
+        //printf("%d \n",x);
+
         strcpy(Tokens[count].value,num.value);
         Tokens[count].type = num.type;
         count++;
